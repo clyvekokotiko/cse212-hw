@@ -13,7 +13,18 @@ public static class Arrays
         // step by step before you write the code. The plan should be clear enough that it could
         // be implemented by another person.
 
-        return []; // replace this return statement with your own
+        //Create a List of double (this is a new list to store results)
+        double[] result = new double[length];
+        // Iterate through the length to find multiples
+        for (int i = 1; i <= length; ++i)
+        {
+            // make a temporary variable to store results that you will add to the list
+            var tempProduct = number * i;
+            // add the product to the list
+            result[i-1] = tempProduct;
+        }
+
+        return result; // replace this return statement with your own
     }
 
     /// <summary>
@@ -29,5 +40,14 @@ public static class Arrays
         // Remember: Using comments in your program, write down your process for solving this problem
         // step by step before you write the code. The plan should be clear enough that it could
         // be implemented by another person.
+
+        
+        // get desired range and store in a new array
+        List<int> getRange = data.GetRange(data.Count - amount, amount);
+        // remove the unwanted range 
+        data.RemoveRange(data.Count - amount, amount);
+        // insert the getrange and data together to results
+        data.InsertRange(0, getRange);
+        
     }
 }
